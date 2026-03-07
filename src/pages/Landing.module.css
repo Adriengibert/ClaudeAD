@@ -1,0 +1,355 @@
+.page {
+  min-height: 100vh;
+  background: #f0ede8;
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+  background: #f0ede8;
+  border-bottom: 1px solid #e4e0da;
+}
+
+.navLogo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.navIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #111;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 32px;
+  font-size: 14px;
+  color: #555;
+}
+
+.navLinks a:hover {
+  color: #111;
+}
+
+.navLinkActive {
+  color: #111 !important;
+  font-weight: 600;
+}
+
+.navActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* BUTTONS */
+.btnOutline {
+  padding: 8px 20px;
+  border-radius: 24px;
+  border: 1.5px solid #111 !important;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  transition: background 0.15s;
+}
+
+.btnOutline:hover {
+  background: #111;
+  color: #fff;
+}
+
+.btnPrimary {
+  padding: 8px 20px;
+  border-radius: 24px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+
+.btnPrimary:hover {
+  opacity: 0.8;
+}
+
+.btnPrimaryLg {
+  padding: 14px 28px;
+  border-radius: 32px;
+  background: #111;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: opacity 0.15s;
+}
+
+.btnPrimaryLg:hover {
+  opacity: 0.8;
+}
+
+.btnOutlineLg {
+  padding: 13px 28px;
+  border-radius: 32px;
+  border: 2px solid #111 !important;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  transition: background 0.15s;
+}
+
+.btnOutlineLg:hover {
+  background: #111;
+  color: #fff;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 64px 48px 80px;
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.heroLeft {
+  flex: 1;
+  max-width: 480px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: #fff;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 28px;
+  border: 1px solid #e0ddd8;
+}
+
+.badgeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  display: inline-block;
+}
+
+.headline {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #111;
+  margin-bottom: 24px;
+  letter-spacing: -2px;
+}
+
+.headlineGray {
+  color: #aaa;
+}
+
+.subtext {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.heroBtns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.heroFootnote {
+  font-size: 12px;
+  color: #888;
+}
+
+/* UPLOAD CARD */
+.heroRight {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.uploadCard {
+  background: #1e1e1e;
+  border-radius: 20px;
+  padding: 24px;
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.uploadCardHeader {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.dropZone {
+  border: 2px dashed #3a3a3a;
+  border-radius: 12px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.dropZone:hover,
+.dropZoneActive {
+  border-color: #666;
+  background: #2a2a2a;
+}
+
+.dropZoneHasFile {
+  border-color: #22c55e;
+  border-style: solid;
+}
+
+.dropIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.dropTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+.dropSub {
+  font-size: 12px;
+  color: #888;
+}
+
+.formatBadges {
+  display: flex;
+  gap: 8px;
+}
+
+.fmtBadge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #2a2a2a;
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #3a3a3a;
+}
+
+.platformGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.platformBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 10px;
+  background: #2a2a2a;
+  color: #888;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+  border: 1px solid #3a3a3a !important;
+}
+
+.platformBtn:hover {
+  background: #333;
+}
+
+.platformBtnActive {
+  background: #333;
+  border-color: #555 !important;
+  color: #fff;
+}
+
+.platformIcon {
+  font-size: 18px;
+}
+
+.platformName {
+  color: #aaa;
+  font-size: 11px;
+}
+
+.publishBtn {
+  padding: 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+
+.publishBtn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    padding: 40px 24px;
+  }
+
+  .headline {
+    font-size: 44px;
+  }
+
+  .uploadCard {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .nav {
+    padding: 0 24px;
+  }
+
+  .navLinks {
+    display: none;
+  }
+}
