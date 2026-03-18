@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import NewBeatModal from '../components/NewBeatModal'
+import { streamBeatAnalysis } from '../services/api'
 import styles from './Dashboard.module.css'
 
 const INITIAL_BEATS = [
@@ -55,6 +56,17 @@ export default function Dashboard() {
   const [beats, setBeats] = useState(INITIAL_BEATS)
   const [showModal, setShowModal] = useState(false)
   const [playing, setPlaying] = useState(null)
+  const [aiPanel, setAiPanel] = useState(null) // { beatId, text, loading }
+
+  function handleAnalyze(beat) {
+    setAiPanel({ beatId: beat.id, text: '', loading: true })
+    streamBeatAnalysis(
+      { title: beat.title, bpm: beat.bpm, key: beat.key },
+      (chunk) => setAiPanel(prev => prev ? { ...prev, text: prev.text + chunk } : null),
+      () => setAiPanel(prev => prev ? { ...prev, loading: false } : null),
+      (err) => setAiPanel(prev => prev ? { ...prev, text: `Erreur: ${err}`, loading: false } : null)
+    )
+  }
 
   function handleAddBeat(beat) {
     setBeats(prev => [beat, ...prev])
@@ -135,6 +147,9 @@ export default function Dashboard() {
                     ↑
                   </button>
                 )}
+                <button className={styles.actionBtn} onClick={() => handleAnalyze(beat)} title="Analyser avec IA">
+                  ✦
+                </button>
                 <button className={styles.deleteBtn} onClick={() => handleDeleteBeat(beat.id)} title="Supprimer">
                   ✕
                 </button>
@@ -166,6 +181,21 @@ export default function Dashboard() {
 
       {showModal && (
         <NewBeatModal onAdd={handleAddBeat} onClose={() => setShowModal(false)} />
+      )}
+
+      {aiPanel && (
+        <div className={styles.aiOverlay} onClick={() => setAiPanel(null)}>
+          <div className={styles.aiPanel} onClick={e => e.stopPropagation()}>
+            <div className={styles.aiHeader}>
+              <span>✦ Analyse IA — {beats.find(b => b.id === aiPanel.beatId)?.title}</span>
+              <button className={styles.closeBtn} onClick={() => setAiPanel(null)}>✕</button>
+            </div>
+            <div className={styles.aiBody}>
+              {aiPanel.text || (aiPanel.loading ? 'Analyse en cours...' : '')}
+              {aiPanel.loading && <span className={styles.cursor}>|</span>}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   )
